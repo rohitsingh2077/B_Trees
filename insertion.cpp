@@ -30,17 +30,18 @@ void BPTree::insert(int key, FILE* filePtr) {  //in Leaf Node
     } else {
         Node* cursor = root;
         Node* parent = NULL;
-        //searching for the possible position for the given key by doing the same procedure we did in search
+       //possible position
         while (cursor->isLeaf == false) {
             parent = cursor;
+
             int idx = std::upper_bound(cursor->keys.begin(), cursor->keys.end(), key) - cursor->keys.begin();
             cursor = cursor->ptr2TreeOrData.ptr2Tree[idx];
         }
-
+        
         //now cursor is the leaf node in which we'll insert the new key
         if (cursor->keys.size() < maxLeafNodeLimit) {
             /*
-				If current leaf Node is not FULL, find the correct position for the new key and insert!
+				leaf Node is not FULL, find the correct position for the new key and insert!
 			*/
             int i = std::upper_bound(cursor->keys.begin(), cursor->keys.end(), key) - cursor->keys.begin();
             cursor->keys.push_back(key);

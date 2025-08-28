@@ -2,25 +2,10 @@
 #include <queue>
 #ifndef NODE_H
 #include "B+ Tree.h"
-
-
 void BPTree::display(Node* cursor) {
     /*
-		Depth First Display
-
-    if (cursor != NULL) {
-        for (int i = 0; i < cursor->keys.size(); i++)
-            cout << cursor->keys[i] << " ";
-        cout << endl;
-        if (cursor->isLeaf != true) {
-            for (int i = 0; i < cursor->ptr2TreeOrData.ptr2Tree.size(); i++)
-                display(cursor->ptr2TreeOrData.ptr2Tree[i]);
-        }
-    }
-    */
-
-    /*
-        Level Order Display
+    this is level order display..
+    used bfs for it
     */
     if (cursor == NULL) return;
     queue<Node*> q;
@@ -30,13 +15,10 @@ void BPTree::display(Node* cursor) {
         int sz = q.size();
         for (int i = 0; i < sz; i++) {
             Node* u = q.front(); q.pop();
-
             //printing keys in self
             for (int val : u->keys)
                 cout << val << " ";
-
             cout << "|| ";//to seperate next adjacent nodes
-            
             if (u->isLeaf != true) {
                 for (Node* v : u->ptr2TreeOrData.ptr2Tree) {
                     q.push(v);
@@ -46,10 +28,9 @@ void BPTree::display(Node* cursor) {
         cout << endl;
     }
 }
-
 void BPTree::seqDisplay(Node* cursor) {
     Node* firstLeft = firstLeftNode(cursor);
-
+    
     if (firstLeft == NULL) {
         cout << "No Data in the Database yet!" << endl;
         return;

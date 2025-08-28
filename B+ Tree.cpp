@@ -33,7 +33,7 @@ void insertionMethod(BPTree** bPTree) {
 
 void searchMethod(BPTree* bPTree) {
     int rollNo;
-    cout << "What's the RollNo to Search? ";
+    cout << "what roll no do you want to search ?  ";
     cin >> rollNo;
 
     bPTree->search(rollNo);
@@ -65,48 +65,66 @@ void deleteMethod(BPTree* bPTree) {
 }
 
 int main() {
-    /*
-		Please have a look at the default schema to get to know about the table
-		Reference - img/database.jpg
-	*/
-
-    cout << "\n***Welcome to DATABASE SERVER**\n"
-         << endl;
-
-    bool flag = true;
-    int option;
+    cout << "\n========================================\n";
+    cout << "   🚀 Welcome to the SUPER COOL DB SERVER 🚀\n";
+    cout << "========================================\n\n";
+    
+    cout << "👋 Namaste! (नमस्ते)\n";
+    cout << "🤖 I'm your friendly B+ Tree powered database buddy.\n";
+    cout << "📚 Store students, search them, print them... even kick them out (delete 😉).\n";
+    cout << "\nRemember: With great power comes great… SEGMENTATION FAULT if you mess up! 😂\n\n";
 
     int maxChildInt = 4, maxNodeLeaf = 3;
-    cout << "Please provide the value to limit maximum child Internal Nodes can have: ";
+    cout << "🔧 Let's configure your database tree:\n";
+    cout << "👉 Enter maximum children Internal Nodes can have (default 4): ";
     cin >> maxChildInt;
-    cout << "\nAnd Now Limit the value to limit maximum Nodes Leaf Nodes can have: ";
+    cout << "👉 Enter maximum keys Leaf Nodes can have (default 3): ";
     cin >> maxNodeLeaf;
 
     BPTree* bPTree = new BPTree(maxChildInt, maxNodeLeaf);
 
+    bool flag = true;
+    int option;
     do {
-        cout << "\nPlease provide the queries with respective keys : " << endl;
-        cout << "\tPress 1: Insertion \n\tPress 2: Search \n\tPress 3: Print Tree\n\tPress 4: Delete Key In Tree\n\tPress 5: ABORT!" << endl;
+        cout << "\n========================================\n";
+        cout << "   DATABASE MENU (Pick your poison) \n";
+        cout << "========================================\n";
+        cout << "1  Insert a Student (aka add new gossip)\n";
+        cout << "2  Search a Student (are they hiding?)\n";
+        cout << "3 Print Tree (hierarchy OR gossip list)\n";
+        cout << "4  Delete Student (oops, expelled!)\n";
+        cout << "5  Exit (rage quit)\n";
+        cout << "Your choice: ";
         cin >> option;
 
         switch (option) {
             case 1:
+                cout << "\nTime to add a fresh student record!\n";
                 insertionMethod(&bPTree);
                 break;
             case 2:
+                cout << "\n Let's play detective... who are we searching for?\n";
                 searchMethod(bPTree);
                 break;
             case 3:
+                cout << "\n🌳 Behold, the mighty B+ Tree structure!\n";
                 printMethod(bPTree);
                 break;
             case 4:
+                cout << "\n Danger zone! About to delete someone...\n";
                 deleteMethod(bPTree);
+                cout << "Well, that escalated quickly.\n";
                 break;
-            default:
+            case 5:
+                cout << "\n Bye bye! Database is going to sleep...\n";
+                cout << " Remember: even databases need rest, unlike your professors! \n";
                 flag = false;
                 break;
+            default:
+                cout << "\n Invalid choice! Did you fat-finger that?\n";
+                break;
         }
-    }while (flag);
+    } while (flag);
 
     return 0;
 }

@@ -10,7 +10,6 @@ Implementing B+ tree using C++
 ![Demo](img/demo.gif)
 
 ## Usage :
-
 1.	Clone it to some place in your PC.
 2.	Install Visual Studios Community Edition -2019. 
 3.	File->create new project with existing code. 
@@ -40,9 +39,7 @@ to make more tables then we can make that many BPTree objects !!
 	No dublicate insertion has to be done with same primary key!
 
 3.	In the code we have used a ptr2parent which directly give access to the parent of the node with ease, which is little
-	bit deviated from B+ Tree defination where we don't use it. Consequences of this are yet to be unfold. Meanwhile, I have
-	added it as a  question in [stackoverflow](https://stackoverflow.com/questions/57831014/why-we-are-not-saving-the-parent-pointer-in-b-tree-for-easy-upward-traversal-in) (NOW IT HAS BEEN REMOVED AS IT WILL CREATE A MESS WHILE DELETION).
-
+	bit deviated from B+ Tree defination where we don't use it. Consequences of this are yet to be unfold
 4.	We are saving the \*ptr2next explicitly while ideally it is saved as the last pointer in the pointerset. But here as we 
 	are using union to save the memory and seperate the leaf and non-leaf nodes, because of this \*ptr2next is explicitly
 	saved !!
@@ -96,9 +93,6 @@ work give an element to the right sibling and if this also doesn't work split it
 **Major Drawback of 1**
 	Increases I/O, especially if we	check both siblings!!!
 
-
-We have followed 2nd method which was comparatively easy to implement with relatively less hustle. So, 
-here is the complete algorithm for [reference](http://www.cburch.com/cs/340/reading/btree/index.html?fbclid=IwAR0QFRcpIVL19PdMtZU0-wG18f-rwGS4lNvzpEAsdaZCL7BrNRBuFffiPJ0)
 
 Descend to the leaf node where leaf fits :
 a.	If the node has empty space, insert the key/reference pair into the node and We are DONE!

@@ -20,7 +20,7 @@ class Node {
    public:
     bool isLeaf;
     vector<int> keys;
-    //Node* ptr2parent; //Pointer to go to parent node CANNOT USE check https://stackoverflow.com/questions/57831014/why-we-are-not-saving-the-parent-pointer-in-b-tree-for-easy-upward-traversal-in
+    //Node* ptr2parent; //Pointer to go to parent node CANNOT USE
     Node* ptr2next;              //Pointer to connect next node for leaf nodes
     union ptr {                  //to make memory efficient Node
         vector<Node*> ptr2Tree;  //Array of pointers to Children sub-trees for intermediate Nodes
@@ -34,7 +34,6 @@ class Node {
    public:
     Node();
 };
-
 class BPTree {
     /*
 		::For Root Node :=
